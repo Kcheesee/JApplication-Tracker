@@ -149,12 +149,9 @@ Important:
             raise
 
 
-# Singleton instances per provider
-_parser_services = {}
-
 def get_job_parser(provider: str = "anthropic", api_key: Optional[str] = None) -> JobParserService:
     """
-    Get or create a job parser service instance for the specified provider.
+    Create a request-scoped job parser service for the specified provider.
 
     Args:
         provider: LLM provider (anthropic, openai, google, openrouter)
@@ -166,9 +163,4 @@ def get_job_parser(provider: str = "anthropic", api_key: Optional[str] = None) -
     if not api_key:
         raise ValueError(f"API key required for {provider}")
 
-    cache_key = f"{provider}:{api_key[:8]}"  # Cache by provider and partial key
-
-    if cache_key not in _parser_services:
-        _parser_services[cache_key] = JobParserService(provider=provider, api_key=api_key)
-
-    return _parser_services[cache_key]
+    return JobParserService(provider=provider, api_key=api_key)
