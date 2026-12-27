@@ -271,12 +271,9 @@ Return ONLY the JSON object, no other text."""
             raise
 
 
-# Singleton instances per provider
-_research_services = {}
-
 def get_company_researcher(provider: str = "anthropic", api_key: Optional[str] = None) -> CompanyResearchService:
     """
-    Get or create a company research service instance for the specified provider.
+    Create a request-scoped company research service for the specified provider.
 
     Args:
         provider: LLM provider (anthropic, openai, google, openrouter)
@@ -288,9 +285,4 @@ def get_company_researcher(provider: str = "anthropic", api_key: Optional[str] =
     if not api_key:
         raise ValueError(f"API key required for {provider}")
 
-    cache_key = f"{provider}:{api_key[:8]}"  # Cache by provider and partial key
-
-    if cache_key not in _research_services:
-        _research_services[cache_key] = CompanyResearchService(provider=provider, api_key=api_key)
-
-    return _research_services[cache_key]
+    return CompanyResearchService(provider=provider, api_key=api_key)
